@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NewsApp.Pages.NewsHomePage"
+             Title="News Categories">
+
+    <VerticalStackLayout Padding="15" Spacing="15">
+        <Label Text="News Pilot"
+               FontSize="28"
+               FontAttributes="Bold"
+               HorizontalOptions="Center" />
+
+        <Label Text="Select a category"
+               FontSize="16"
+               HorizontalOptions="Center" />
+
+        <CollectionView x:Name="CvCategories"
+                        SelectionMode="Single">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="12" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeThickness="1"
+                            Padding="12"
+                            Margin="5">
+                        <HorizontalStackLayout Spacing="15" VerticalOptions="Center">
+                            <Image Source="{Binding ImageUrl}"
+                                   HeightRequest="50"
+                                   WidthRequest="50"
+                                   Aspect="AspectFit" />
+                            <Label Text="{Binding Name}"
+                                   VerticalOptions="Center"
+                                   FontSize="18"
+                                   FontAttributes="Bold" />
+                        </HorizontalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
